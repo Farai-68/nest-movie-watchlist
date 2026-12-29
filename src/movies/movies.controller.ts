@@ -1,4 +1,14 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Request } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  UseGuards,
+  Request,
+} from '@nestjs/common';
 import { MoviesService } from './movies.service';
 import { CreateMovieDto } from './dto/create-movie.dto';
 import { UpdateMovieDto } from './dto/update-movie.dto';
@@ -11,7 +21,10 @@ export class MoviesController {
 
   @Post()
   create(@Body() createMovieDto: CreateMovieDto, @Request() req) {
-    return this.moviesService.create(createMovieDto, req.user.userId || req.user.sub);
+    return this.moviesService.create(
+      createMovieDto,
+      req.user.userId || req.user.sub,
+    );
   }
 
   @Get()
@@ -25,8 +38,16 @@ export class MoviesController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateMovieDto: UpdateMovieDto, @Request() req) {
-    return this.moviesService.update(id, updateMovieDto, req.user.userId || req.user.sub);
+  update(
+    @Param('id') id: string,
+    @Body() updateMovieDto: UpdateMovieDto,
+    @Request() req,
+  ) {
+    return this.moviesService.update(
+      id,
+      updateMovieDto,
+      req.user.userId || req.user.sub,
+    );
   }
 
   @Delete(':id')

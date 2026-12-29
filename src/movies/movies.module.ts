@@ -10,8 +10,8 @@ import { JwtModule } from '@nestjs/jwt';
     PrismaModule,
     // This gives the MoviesModule access to the JwtService!
     JwtModule.register({
-          secret: getJwtSecret(),
-        }),
+      secret: getJwtSecret(),
+    }),
   ],
   controllers: [MoviesController],
   providers: [MoviesService],

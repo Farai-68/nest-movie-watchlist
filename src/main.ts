@@ -5,10 +5,10 @@ import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  
+
   // Enforce validation rules globally
   app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
-  
+
   // front end communicates with backend here
   app.enableCors();
 

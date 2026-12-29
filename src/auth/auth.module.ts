@@ -10,8 +10,8 @@ import { JwtStrategy } from './strategies/jwt.strategy';
   imports: [
     PassportModule,
     JwtModule.register({
-            secret: getJwtSecret(),
-            signOptions: { expiresIn: '1h' }, // The VIP wristband expires in 1 hour
+      secret: getJwtSecret(),
+      signOptions: { expiresIn: '1h' }, // The VIP wristband expires in 1 hour
     }),
   ],
   controllers: [AuthController],

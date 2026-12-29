@@ -32,16 +32,16 @@ export class AuthController {
   }
 
   @Post('forgot-password')
-   @HttpCode(HttpStatus.OK)
+  @HttpCode(HttpStatus.OK)
   async forgotPassword(@Body() dto: ForgotPasswordDto) {
     return this.authService.forgotPassword(dto.email);
   }
 
   @Post('reset-password')
   @HttpCode(HttpStatus.OK)
-    async resetPassword(@Body() dto: ResetPasswordDto) {
-      return this.authService.resetPassword(dto.password, dto.token);
-    }
+  async resetPassword(@Body() dto: ResetPasswordDto) {
+    return this.authService.resetPassword(dto.password, dto.token);
+  }
 
   @UseGuards(AuthGuard('jwt'))
   @Delete('account')
