@@ -1,3 +1,4 @@
+import { getJwtSecret } from '../auth/jwt-secret';
 import { Module } from '@nestjs/common';
 import { MoviesService } from './movies.service';
 import { MoviesController } from './movies.controller';
@@ -9,7 +10,7 @@ import { JwtModule } from '@nestjs/jwt';
     PrismaModule,
     // This gives the MoviesModule access to the JwtService!
     JwtModule.register({
-      secret: process.env.JWT_SECRET || 'your-secret-key',
+      secret: getJwtSecret(),
     }),
   ],
   controllers: [MoviesController],

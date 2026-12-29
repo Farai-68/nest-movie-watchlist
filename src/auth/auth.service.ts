@@ -1,4 +1,9 @@
-import { Injectable, ConflictException, UnauthorizedException, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  ConflictException,
+  UnauthorizedException,
+  BadRequestException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
@@ -14,13 +19,17 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
-  private async sendEmail(to: string, subject: string, htmlContent: string): Promise<boolean> {
+  private async sendEmail(
+    to: string,
+    subject: string,
+    htmlContent: string,
+  ): Promise<boolean> {
     try {
       const OAuth2 = google.auth.OAuth2;
       const oauth2Client = new OAuth2(
         process.env.GOOGLE_CLIENT_ID,
         process.env.GOOGLE_CLIENT_SECRET,
-        'https://developers.google.com/oauthplayground'
+        'https://developers.google.com/oauthplayground',
       );
 
       oauth2Client.setCredentials({
@@ -84,7 +93,11 @@ export class AuthService {
       <p>We are thrilled to have you on board. Start searching for your favorite movies and building your ultimate watchlist today.</p>
       <p>Happy watching!</p>
     `;
-    await this.sendEmail(user.email, 'Welcome to Movie Watchlist!', welcomeHtml);
+    await this.sendEmail(
+      user.email,
+      'Welcome to Movie Watchlist!',
+      welcomeHtml,
+    );
 
     const { password, ...userWithoutPassword } = user;
     return userWithoutPassword;
@@ -117,7 +130,9 @@ export class AuthService {
 
   async forgotPassword(email: string) {
     const user = await this.prisma.user.findUnique({ where: { email } });
-    const response = { message: 'If an account exists, a reset link has been sent.' };
+    const response = {
+      message: 'If an account exists, a reset link has been sent.',
+    };
 
     if (!user) return response;
 
@@ -182,10 +197,10 @@ export class AuthService {
   }
 
   async getProfile(userId: string) {
-      const user = await this.prisma.user.findUnique({
-        where: { id: userId },
-        select: { id: true, email: true } 
-      });
-      return user;
-    }
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { id: true, email: true },
+    });
+    return user;
+  }
 }

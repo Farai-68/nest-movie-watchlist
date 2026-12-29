@@ -7,15 +7,15 @@ import { PrismaService } from '../prisma/prisma.service';
 export class MoviesService {
   constructor(private prisma: PrismaService) {}
 
- create(createMovieDto: CreateMovieDto, userId: string) {
-      return this.prisma.movie.create({
-        data: {
-          title: createMovieDto.title,
-          description: createMovieDto.description || '', // Forces a string even if left blank
-          userId: userId,
-        },
-      });
-    }
+  create(createMovieDto: CreateMovieDto, userId: string) {
+    return this.prisma.movie.create({
+      data: {
+        title: createMovieDto.title,
+        description: createMovieDto.description || '', // Forces a string even if left blank
+        userId: userId,
+      },
+    });
+  }
 
   findAll(userId: string) {
     return this.prisma.movie.findMany({
@@ -28,17 +28,19 @@ export class MoviesService {
     const movie = await this.prisma.movie.findFirst({
       where: { id: id, userId: userId },
     });
-    
+
     if (!movie) {
-      throw new NotFoundException('Movie not found or you do not have permission to view it');
+      throw new NotFoundException(
+        'Movie not found or you do not have permission to view it',
+      );
     }
     return movie;
   }
 
   async update(id: string, updateMovieDto: UpdateMovieDto, userId: string) {
     // 1. Verify ownership first
-    await this.findOne(id, userId); 
-    
+    await this.findOne(id, userId);
+
     // 2. If it didn't throw an error, proceed with the update
     return this.prisma.movie.update({
       where: { id },
@@ -49,7 +51,7 @@ export class MoviesService {
   async remove(id: string, userId: string) {
     // 1. Verify ownership first
     await this.findOne(id, userId);
-    
+
     // 2. If it didn't throw an error, proceed with deletion
     return this.prisma.movie.delete({
       where: { id },
